@@ -1,0 +1,42 @@
+# Orbit Check Registry
+
+[Browse results](https://ethannn0o0.github.io/orbit-check-registry/) · [Download Orbit Check](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions) · [JSON API](https://ethannn0o0.github.io/orbit-check-registry/v1/catalog.json)
+
+A public, versioned collection of real OpenCode + Ollama file-edit measurements. Five baseline reports came from the same Windows machine. Community reports are self-reported. Review checks evidence and consistency. A record ID deduplicates a measurement and cannot prove a person's identity or execution.
+
+## Contribute a measurement
+
+1. Run [Orbit Check](https://github.com/ethannn0o0/orbit-check) on your computer. Failed and partial runs matter. Use a locally installed model with a digest. Export one completed EDIT-01 report.
+2. On the [registry](https://ethannn0o0.github.io/orbit-check-registry/), select **Contribute**. The file is processed in your tab. Check model tag, platform, UTC timestamp, versions, timings and optional hardware. No logs, secrets or private model names. Hardware is off by default.
+3. If you ran the test and agree to [the MIT license](https://github.com/ethannn0o0/orbit-check-registry/blob/main/LICENSE), copy the contribution, open a new GitHub issue, paste and review it. Include the model tag in the title. GitHub sign-in is required. The issue, its contents and your GitHub profile are public immediately on submission. Only reviewed results appear in the registry.
+4. In [Discussions](https://github.com/ethannn0o0/orbit-check/discussions), include the permanent record URL, versions and the one setting you changed. Use any language. To request correction or removal, reference only the ID in a new issue. Public git history, issue copies and third-party downloads may persist.
+
+## 中文投稿
+
+先在本地运行一次真实的 EDIT-01 文件编辑检测。失败与部分成功的结果也欢迎提交。到[公共数据库](https://ethannn0o0.github.io/orbit-check-registry/)点「贡献实测」，选择单份 JSON 并检查预览。只在浏览器本地解析，硬件默认省略。请检查模型标签、系统、版本、时间戳和用时。
+
+确认是自己的实测并同意 MIT 后，复制完整投稿，在 GitHub 登录并粘贴到新议题，核对后自行提交。议题内容和 GitHub 署名立即公开。经过维护者审核后才收录。需要更正或撤回时，请用记录编号开议题。历史提交和其他人已下载的副本可能保留。欢迎使用任何语言在讨论区交流。
+
+## HTTP API
+
+All reads use HTTPS without a login. Relative paths use [the site root](https://ethannn0o0.github.io/orbit-check-registry/).
+
+| Path | Shape |
+| --- | --- |
+| `v1/status.json` | Counts, latest test timestamp and API version |
+| `v1/catalog.json` | First 100 results in an `orbit-check/1` envelope. When `next` is numeric, request `v1/catalog-<next>.json` until null |
+| `v1/records/<id>.json` | One importable result and any approved discussion references |
+| `r/<id>/` | Permanent bilingual report page with Open Graph metadata for forum previews |
+
+Issue intake and human approval run separately from the read-only site. No database credentials, desktop listeners, or forum API keys are exposed to visitors. Data files are stored in Git. The current catalog limit is 10,000 reports.
+
+## Maintain the registry
+
+Use Node 24 or newer. Run `node --test` and `node scripts/build.mjs` from this repository. Serve the generated public directory over localhost. The repository's Pages source is GitHub Actions.
+
+1. Verify the issue author attests to their own test and the MIT declaration. Review the model name, versions, optional hardware, evidence, unusual timings, duplicates and personal fields. Reject suspicious reports or ask for a clean rerun. Do not run submitted commands.
+2. Run **Actions → Registry → Run workflow** on main with the open issue number and an empty approval field. Read the normalized result in the job summary. The first run never writes a report.
+3. To accept, run again with the same issue number and the exact approval fingerprint. Changed measurement or device fields invalidate approval. The workflow rebuilds and validates the site before committing a new report. Use the report ID for corrections. Close invalid issues without approving.
+4. To attach a public thread, add a mapping in `data/links.json` from record ID to an object with a numeric `discussion` in the Orbit Check repository or a verified public canonical HTTPS `discourse` topic URL ending with `/t/topic/NUMBER`. Never link a restricted site. A main-branch push rebuilds the site.
+
+Code is MIT licensed. The published test data in this repository is available under [the MIT license](https://github.com/ethannn0o0/orbit-check-registry/blob/main/LICENSE). This covers the measurements only. Model weights and third-party software are excluded.
