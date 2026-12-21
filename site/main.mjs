@@ -208,7 +208,7 @@ function submitDialog() {
  <label><input type="checkbox" id="hardware">${t('保留报告内的硬件和上下文', 'Include supplied hardware and context')}</label>
  <small id="feedback" role="status"></small><textarea id="preview" aria-label="Preview" readonly></textarea>
  <p class="warn">${t('GitHub 投稿提交后立即公开。报告包括模型名、版本、系统、时间和用时。请先检查身份线索。审核通过后进入公共数据库。', 'A submitted GitHub issue is immediately public. Check tags, versions, platform, timestamps and timings for identifying details. Registry inclusion requires review.')}</p>
- <label><input type="checkbox" id="agree"><span>${t('这是我亲自运行的实测，同意按', 'I ran the test and agree to publish the report under')} <a href="https://github.com/ethannn0o0/orbit-check-registry/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT</a>.</span></label>
+ <label><input type="checkbox" id="agree"><span>${t('这是我本人运行的测试，同意公开报告并采用以下许可', 'I ran the test and agree to publish the report under')} <a href="https://github.com/ethannn0o0/orbit-check-registry/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT</a></span></label>
  <div class="links"><button class="btn primary" id="copyResult" disabled>1 · ${t('复制投稿', 'Copy submission')}</button><a class="btn" id="openIssue" aria-disabled="true" target="_blank" rel="noopener noreferrer">2 · ${t('去 GitHub 粘贴并提交', 'Paste on GitHub')} ↗</a></div>`;
   modal.showModal();
   $('#close').onclick = () => modal.close();
@@ -291,6 +291,7 @@ async function start() {
     } while (next !== null);
   }
   layout();
+  if (location.hash === '#contribute') submitDialog();
 }
 start().catch(() => {
   main.textContent = t('暂时无法读取结果，请刷新页面。', 'Results unavailable. Please refresh.');

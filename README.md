@@ -30,6 +30,14 @@ All reads use HTTPS without a login. Relative paths use [the site root](https://
 
 Issue intake and human approval run separately from the read-only site. No database credentials, desktop listeners, or forum API keys are exposed to visitors. Data files are stored in Git. The current catalog limit is 10,000 reports.
 
+## Discourse report cards · 论坛报告卡片
+
+[Download the optional component](https://ethannn0o0.github.io/orbit-check-registry/Orbit-Check-Discourse.zip) · [Source](discourse) · [Discourse JS API](https://meta.discourse.org/t/theme-developer-tutorial-6-using-the-js-api/357801)
+
+Try it on a separate test forum first. Install the ZIP as a theme component and attach it to a test theme. Paste a public [report permalink](https://ethannn0o0.github.io/orbit-check-registry/r/ac3ad349f7cce796e3bc9eb5/) into a post. The component uses the Discourse post decorator to show retest, JSON and contribution links. Known lab records show their bundled snapshot. Other valid record URLs offer a lookup. The decorator makes no requests and uses no forum API keys. Discourse's own link previews may still fetch public links. Disable the component by detaching it from the theme. Component tests use a simulated post DOM. Validate against the target Discourse build before enabling it for members.
+
+可选的论坛组件只增强本站的标准报告链接，忽略引用块、代码块和重复链接。每篇帖子最多显示三张卡片，基准报告展示内置实测摘要，其他报告提供查询入口。卡片支持查看与复测、下载 JSON、贡献新结果。组件自身不请求外部数据，不写入站点数据库。请先用独立测试站验证主题与版本兼容性。
+
 ## Maintain the registry
 
 Use Node 24 or newer. Run `node --test` and `node scripts/build.mjs` from this repository. Serve the generated public directory over localhost. The repository's Pages source is GitHub Actions.

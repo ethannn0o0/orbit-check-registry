@@ -40,6 +40,7 @@ jobs:
           APPROVE: ${{ inputs.approval }}
         run: node scripts/review.mjs
       - run: node scripts/build.mjs
+      - run: git archive --format=zip --output=public/Orbit-Check-Discourse.zip HEAD:discourse
       - if: inputs.issue != '' && inputs.approval != ''
         run: |
           git config user.name "github-actions[bot]"
