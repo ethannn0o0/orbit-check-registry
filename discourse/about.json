@@ -1,7 +1,7 @@
 {
-  "name": "Orbit Check report cards",
+  "name": "DiffBrew report cards",
   "component": true,
-  "authors": "Orbit Check contributors",
+  "authors": "DiffBrew contributors",
   "license_url": "https://github.com/ethannn0o0/orbit-check-registry/blob/main/LICENSE",
   "theme_version": "1.0.0",
   "minimum_discourse_version": "3.5.0"

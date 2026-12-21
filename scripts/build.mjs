@@ -42,7 +42,7 @@ for (const row of rows) {
   await json('records/' + id, row);
   await mkdir('public/r/' + id, { recursive: true });
   const { score, native, edits } = counts(r);
-  const title = r.model.name + ' · ' + score + ' edits · Orbit Check';
+  const title = r.model.name + ' · ' + score + ' edits · DiffBrew';
   const desc =
     'EDIT-01 · ' +
     r.os +
@@ -69,7 +69,7 @@ for (const row of rows) {
         publicRecord(id) +
         '">',
     )
-    .replace('<title>Orbit Check · Registry</title>', '<title>' + title + '</title>')
+    .replace('<title>DiffBrew · Registry</title>', '<title>' + title + '</title>')
     .replace('data-record=""', 'data-record="' + id + '"')
     .replace('Loading…', title + '<br>' + desc);
   await writeFile('public/r/' + id + '/index.html', page);

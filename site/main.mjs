@@ -51,8 +51,8 @@ let rows = [],
 function layout() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   $('header').innerHTML =
-    '<nav><a class="brand" href="./"><img src="orbit.svg" alt="">Orbit Check <span>Registry</span></a>' +
-    external(home(), t('官网与下载', 'Orbit Check home')) +
+    '<nav><a class="brand" href="./"><img src="orbit.svg" alt="">DiffBrew <span>Registry</span></a>' +
+    external(home(), t('官网与下载', 'DiffBrew home')) +
     external(talks, t('讨论区', 'Discussions')) +
     '<button id="lang">' +
     t('English', '中文') +
@@ -60,7 +60,7 @@ function layout() {
     submit() +
     '</nav>';
   $('footer').innerHTML =
-    '<span>Orbit Check · EDIT-01</span><div class="links">' +
+    '<span>DiffBrew · EDIT-01</span><div class="links">' +
     external(home(), t('官网', 'Website')) +
     external(dl, t('下载', 'Download')) +
     external(talks, t('讨论', 'Discuss')) +
@@ -180,12 +180,12 @@ function detail(row) {
     ? talks + '/' + row.discussion
     : discussionUrl(r.model.name);
   main.innerHTML = `<div class="line"><a class="btn" href="./">← ${t('全部报告', 'All reports')}</a><small>${esc(via(row))} · ${id}</small></div>
- <div class="panel pad"><div class="eyebrow">EDIT-01 · Orbit Check ${esc(r.version)}</div><div class="line"><h1>${esc(r.model.name)}</h1>${badge(m.status)}</div>
+ <div class="panel pad"><div class="eyebrow">EDIT-01 · DiffBrew ${esc(r.version)}</div><div class="line"><h1>${esc(r.model.name)}</h1>${badge(m.status)}</div>
  <div class="grid">${fields.map(([k, v]) => '<div><small>' + k + '</small><strong>' + esc(v || '—') + '</strong></div>').join('')}</div>
  ${m.edits.map((s) => '<div class="step"><b>' + t('第 ' + s.attempt + ' 轮', 'Trial ' + s.attempt) + '</b><span><span class="badge ' + (s.ok ? 'pass' : 'fail') + '">' + s.code + '</span></span><small>' + s.ms + ' ms' + (s.evidence ? ' · ' + s.evidence.reads + t(' 次读取 · ', ' reads · ') + s.evidence.edits + t(' 次编辑 · ', ' edits · ') + s.evidence.toolErrors + t(' 次工具错误', ' tool errors') : '') + '</small></div>').join('')}</div>
  <div class="panel pad"><h2>${esc(prompt)}</h2><p>${t('请保留模型标签与摘要，每次只改变一个条件。支持任何语言的讨论。', 'Match the tag and digest, then change one variable. Discuss in any language.')}</p>
  <pre>node bin/orbit-check.mjs run -m ${esc(r.model.name)} --repeat ${r.requestedRuns} --out retest-${esc(id.slice(0,8))}</pre>
- <div class="links">${row.source === 'lab' ? external(home() + '&model=' + encodeURIComponent(r.model.name) + '#retest', t('按步骤复测', 'Retest this model'), 'btn primary') : external(dl, t('下载复测', 'Get Orbit Check'), 'btn primary')}${external(topic, row.discussion ? t('加入复测讨论', 'Join the retest') : t('查找讨论', 'Find discussions'), 'btn')}${row.discussion ? '' : external(talks + '/new?category=general', t('发起讨论', 'New discussion'), 'btn')}<button class="btn" id="copy">${t('复制论坛草稿', 'Copy forum draft')}</button><a class="btn" download="${id}.json" href="v1/records/${id}.json">JSON ↓</a>${row.issue ? external(registryRepo + '/issues/' + row.issue, t('原投稿', 'Submission'), 'btn') : ''}${row.discourse ? external(row.discourse, 'Discourse', 'btn') : ''}</div>
+ <div class="links">${row.source === 'lab' ? external(home() + '&model=' + encodeURIComponent(r.model.name) + '#retest', t('按步骤复测', 'Retest this model'), 'btn primary') : external(dl, t('下载复测', 'Get DiffBrew'), 'btn primary')}${external(topic, row.discussion ? t('加入复测讨论', 'Join the retest') : t('查找讨论', 'Find discussions'), 'btn')}${row.discussion ? '' : external(talks + '/new?category=general', t('发起讨论', 'New discussion'), 'btn')}<button class="btn" id="copy">${t('复制论坛草稿', 'Copy forum draft')}</button><a class="btn" download="${id}.json" href="v1/records/${id}.json">JSON ↓</a>${row.issue ? external(registryRepo + '/issues/' + row.issue, t('原投稿', 'Submission'), 'btn') : ''}${row.discourse ? external(row.discourse, row.discourse.startsWith('https://sudocafe.com/') ? 'SudoCafe' : 'Discourse', 'btn') : ''}</div>
  <textarea hidden id="text" aria-label="Markdown"></textarea></div>`;
   $('#copy').onclick = async () => {
     const text = [
@@ -207,7 +207,7 @@ function detail(row) {
 }
 function submitDialog() {
   modal.innerHTML = `<div class="line"><h2 id="submitTitle">${t('贡献一份真实报告', 'Contribute a real test')}</h2><button class="btn" id="close" aria-label="Close">×</button></div>
- <p>${t('使用', 'Use')} ${external(dl, 'Orbit Check')} ${t('测试，选择一份 report.json 或单份导出数据。文件只在浏览器本地处理。', 'to run a test. Choose a report.json or single export. Your file is processed locally in this tab.')}</p>
+ <p>${t('使用', 'Use')} ${external(dl, 'DiffBrew')} ${t('测试，选择一份 report.json 或单份导出数据。文件只在浏览器本地处理。', 'to run a test. Choose a report.json or single export. Your file is processed locally in this tab.')}</p>
  <input type="file" id="file" accept=".json,application/json" aria-label="Report JSON">
  <label><input type="checkbox" id="hardware">${t('保留报告内的硬件和上下文', 'Include supplied hardware and context')}</label>
  <small id="feedback" role="status"></small><textarea id="preview" aria-label="Preview" readonly></textarea>

@@ -1,12 +1,16 @@
-# Orbit Check Registry
+# DiffBrew Registry · 模型兼容性数据库
 
-[Orbit Check website](https://ethannn0o0.github.io/orbit-check/) · [Browse results](https://ethannn0o0.github.io/orbit-check-registry/) · [Download Orbit Check](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions) · [JSON API](https://ethannn0o0.github.io/orbit-check-registry/v1/catalog.json)
+Compare actual file edits across OpenCode and Ollama versions. [Read the SudoCafe retest](https://sudocafe.com/t/topic/54).
+
+按模型摘要、操作系统和工具版本对照实测结果。欢迎提交成功、部分成功和失败的报告。[中文复测指南](https://github.com/ethannn0o0/orbit-check/blob/main/README.zh-CN.md) · [论坛讨论](https://sudocafe.com/t/topic/54)
+
+[DiffBrew website](https://ethannn0o0.github.io/orbit-check/) · [Browse results](https://ethannn0o0.github.io/orbit-check-registry/) · [Download DiffBrew](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions) · [JSON API](https://ethannn0o0.github.io/orbit-check-registry/v1/catalog.json)
 
 A public, versioned collection of real OpenCode + Ollama file-edit measurements. Fourteen lab reports (42 edit attempts) came from one Windows PC. Each lab page links to a model-specific retest guide. Community reports are self-reported. Review checks evidence and consistency. A record ID deduplicates a measurement and cannot prove a person's identity or execution.
 
 ## Contribute a measurement
 
-1. Run [Orbit Check](https://github.com/ethannn0o0/orbit-check) on your computer. Failed and partial runs matter. Use a locally installed model with a digest. Export one completed EDIT-01 report.
+1. Run [DiffBrew](https://github.com/ethannn0o0/orbit-check) on your computer. Failed and partial runs matter. Use a locally installed model with a digest. Export one completed EDIT-01 report.
 2. On the [registry](https://ethannn0o0.github.io/orbit-check-registry/), select **Contribute**. The file is processed in your tab. Check model tag, platform, UTC timestamp, versions, timings and optional hardware. No logs, secrets or private model names. Hardware is off by default.
 3. If you ran the test and agree to [the MIT license](https://github.com/ethannn0o0/orbit-check-registry/blob/main/LICENSE), copy the contribution, open a new GitHub issue, paste and review it. Include the model tag in the title. GitHub sign-in is required. The issue, its contents and your GitHub profile are public immediately on submission. Only reviewed results appear in the registry.
 4. In [Discussions](https://github.com/ethannn0o0/orbit-check/discussions), include the permanent record URL, versions and the one setting you changed. Use any language. To request correction or removal, reference only the ID in a new issue. Public git history, issue copies and third-party downloads may persist.
@@ -45,6 +49,6 @@ Use Node 24 or newer. Run `node --test` and `node scripts/build.mjs` from this r
 1. Verify the issue author attests to their own test and the MIT declaration. Review the model name, versions, optional hardware, evidence, unusual timings, duplicates and personal fields. Reject suspicious reports or ask for a clean rerun. Do not run submitted commands.
 2. Run **Actions → Registry → Run workflow** on main with the open issue number and an empty approval field. Read the normalized result in the job summary. The first run never writes a report.
 3. To accept, run again with the same issue number and the exact approval fingerprint. Changed measurement or device fields invalidate approval. The workflow rebuilds and validates the site before committing a new report. Use the report ID for corrections. Close invalid issues without approving.
-4. To attach a public thread, add a mapping in `data/links.json` from record ID to an object with a numeric `discussion` in the Orbit Check repository or a verified public canonical HTTPS `discourse` topic URL ending with `/t/topic/NUMBER`. Never link a restricted site. A main-branch push rebuilds the site.
+4. To attach a public thread, add a mapping in `data/links.json` from record ID to an object with a numeric `discussion` in the DiffBrew repository or a verified public canonical HTTPS `discourse` topic URL ending with `/t/topic/NUMBER`. Never link a restricted site. A main-branch push rebuilds the site.
 
 Code is MIT licensed. The published test data in this repository is available under [the MIT license](https://github.com/ethannn0o0/orbit-check-registry/blob/main/LICENSE). This covers the measurements only. Model weights and third-party software are excluded.

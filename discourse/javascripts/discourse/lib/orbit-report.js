@@ -23,7 +23,7 @@ export function decorate(element, snapshot) {
     };
     const card = make('section');
     card.className = 'orbit-check-report';
-    const title = make('strong', 'Orbit Check · EDIT-01');
+    const title = make('strong', 'DiffBrew · EDIT-01');
     const summary = make('span');
     const known = snapshot[id];
     if (known) {

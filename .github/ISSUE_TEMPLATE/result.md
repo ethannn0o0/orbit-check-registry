@@ -1,6 +1,6 @@
 ---
 name: Contribute one real EDIT-01 run
-about: Paste the reviewed contribution from Orbit Check. Reports are public immediately.
+about: Paste the reviewed contribution from DiffBrew. Reports are public immediately.
 title: "[EDIT-01] "
 ---
 <!--

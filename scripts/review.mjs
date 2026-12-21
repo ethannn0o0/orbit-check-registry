@@ -7,7 +7,7 @@ valid(/^[1-9][0-9]{0,9}$/.test(ISSUE));
 const res = await fetch(
   'https://api.github.com/repos/' + registryRepo.split('github.com/')[1] + '/issues/' + ISSUE,
   {
-    headers: { authorization: 'Bearer ' + GH_TOKEN, 'user-agent': 'Orbit Check moderator' },
+    headers: { authorization: 'Bearer ' + GH_TOKEN, 'user-agent': 'DiffBrew moderator' },
     redirect: 'error',
     signal: AbortSignal.timeout(12000),
   },
