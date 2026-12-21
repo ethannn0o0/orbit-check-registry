@@ -8,8 +8,10 @@ test('lab IDs match their evidence', async () => {
   for (const r of records) assert.deepEqual(await record(r, true), r);
   assert.equal(
     records.map((r) => counts(r.report).passed).reduce((a, b) => a + b),
-    5,
+    17,
   );
+  assert.equal(new Set(records.map(r => r.id)).size, 14);
+  assert.equal(records.flatMap(r => counts(r.report).edits).length, 42);
 });
 test('a real contribution round trips with explicit MIT declaration and default minimization', async () => {
   const raw = records[0],

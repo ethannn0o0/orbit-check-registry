@@ -1,8 +1,8 @@
 # Orbit Check Registry
 
-[Browse results](https://ethannn0o0.github.io/orbit-check-registry/) · [Download Orbit Check](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions) · [JSON API](https://ethannn0o0.github.io/orbit-check-registry/v1/catalog.json)
+[Orbit Check website](https://ethannn0o0.github.io/orbit-check/) · [Browse results](https://ethannn0o0.github.io/orbit-check-registry/) · [Download Orbit Check](https://github.com/ethannn0o0/orbit-check/releases/latest) · [Discussions](https://github.com/ethannn0o0/orbit-check/discussions) · [JSON API](https://ethannn0o0.github.io/orbit-check-registry/v1/catalog.json)
 
-A public, versioned collection of real OpenCode + Ollama file-edit measurements. Five baseline reports came from the same Windows machine. Community reports are self-reported. Review checks evidence and consistency. A record ID deduplicates a measurement and cannot prove a person's identity or execution.
+A public, versioned collection of real OpenCode + Ollama file-edit measurements. Fourteen lab reports (42 edit attempts) came from one Windows PC. Each lab page links to a model-specific retest guide. Community reports are self-reported. Review checks evidence and consistency. A record ID deduplicates a measurement and cannot prove a person's identity or execution.
 
 ## Contribute a measurement
 

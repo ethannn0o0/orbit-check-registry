@@ -43,6 +43,8 @@ const external = (href, label, style = '') =>
 const submit = () =>
   '<button class="btn primary" data-contribute>＋ ' + t('贡献实测', 'Contribute') + '</button>';
 const dl = project + '/releases/latest';
+const website = 'https://ethannn0o0.github.io/orbit-check/';
+const home = () => website + '?lang=' + (zh ? 'zh' : 'en');
 const talks = project + '/discussions';
 let rows = [],
   offset = 0;
@@ -50,7 +52,7 @@ function layout() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   $('header').innerHTML =
     '<nav><a class="brand" href="./"><img src="orbit.svg" alt="">Orbit Check <span>Registry</span></a>' +
-    external(dl, t('下载工具', 'Download')) +
+    external(home(), t('官网与下载', 'Orbit Check home')) +
     external(talks, t('讨论区', 'Discussions')) +
     '<button id="lang">' +
     t('English', '中文') +
@@ -59,6 +61,7 @@ function layout() {
     '</nav>';
   $('footer').innerHTML =
     '<span>Orbit Check · EDIT-01</span><div class="links">' +
+    external(home(), t('官网', 'Website')) +
     external(dl, t('下载', 'Download')) +
     external(talks, t('讨论', 'Discuss')) +
     external(registryRepo, t('数据仓库', 'Source')) +
@@ -165,6 +168,7 @@ function detail(row) {
     ['OpenCode', r.opencode],
     ['Ollama', r.ollama],
     [t('显卡', 'GPU'), d?.gpu],
+    [t('请求上下文长度', 'Requested context'), d?.requestedContext],
     [t('量化', 'Quantization'), r.model.quant],
     [t('模型摘要', 'Digest'), r.model.digest],
     [t('原生工具调用', 'Native call'), m.native],
@@ -180,8 +184,8 @@ function detail(row) {
  <div class="grid">${fields.map(([k, v]) => '<div><small>' + k + '</small><strong>' + esc(v || '—') + '</strong></div>').join('')}</div>
  ${m.edits.map((s) => '<div class="step"><b>' + t('第 ' + s.attempt + ' 轮', 'Trial ' + s.attempt) + '</b><span><span class="badge ' + (s.ok ? 'pass' : 'fail') + '">' + s.code + '</span></span><small>' + s.ms + ' ms' + (s.evidence ? ' · ' + s.evidence.reads + t(' 次读取 · ', ' reads · ') + s.evidence.edits + t(' 次编辑 · ', ' edits · ') + s.evidence.toolErrors + t(' 次工具错误', ' tool errors') : '') + '</small></div>').join('')}</div>
  <div class="panel pad"><h2>${esc(prompt)}</h2><p>${t('请保留模型标签与摘要，每次只改变一个条件。支持任何语言的讨论。', 'Match the tag and digest, then change one variable. Discuss in any language.')}</p>
- <pre>node bin/orbit-check.mjs run -m ${esc(r.model.name)} --repeat ${r.requestedRuns}</pre>
- <div class="links">${external(dl, t('下载复测', 'Get Orbit Check'), 'btn primary')}${external(topic, t('查找讨论', 'Find discussions'), 'btn')}${external(talks + '/new?category=general', t('发起讨论', 'New discussion'), 'btn')}<button class="btn" id="copy">${t('复制论坛草稿', 'Copy forum draft')}</button><a class="btn" download="${id}.json" href="v1/records/${id}.json">JSON ↓</a>${row.issue ? external(registryRepo + '/issues/' + row.issue, t('原投稿', 'Submission'), 'btn') : ''}${row.discourse ? external(row.discourse, 'Discourse', 'btn') : ''}</div>
+ <pre>node bin/orbit-check.mjs run -m ${esc(r.model.name)} --repeat ${r.requestedRuns} --out retest-${esc(id.slice(0,8))}</pre>
+ <div class="links">${row.source === 'lab' ? external(home() + '&model=' + encodeURIComponent(r.model.name) + '#retest', t('按步骤复测', 'Retest this model'), 'btn primary') : external(dl, t('下载复测', 'Get Orbit Check'), 'btn primary')}${external(topic, t('查找讨论', 'Find discussions'), 'btn')}${external(talks + '/new?category=general', t('发起讨论', 'New discussion'), 'btn')}<button class="btn" id="copy">${t('复制论坛草稿', 'Copy forum draft')}</button><a class="btn" download="${id}.json" href="v1/records/${id}.json">JSON ↓</a>${row.issue ? external(registryRepo + '/issues/' + row.issue, t('原投稿', 'Submission'), 'btn') : ''}${row.discourse ? external(row.discourse, 'Discourse', 'btn') : ''}</div>
  <textarea hidden id="text" aria-label="Markdown"></textarea></div>`;
   $('#copy').onclick = async () => {
     const text = [
@@ -268,6 +272,9 @@ function submitDialog() {
 }
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-contribute]')) submitDialog();
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#contribute' && !modal.open && rows.length) submitDialog();
 });
 async function start() {
   layout();
