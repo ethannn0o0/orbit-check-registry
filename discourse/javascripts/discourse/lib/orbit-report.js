@@ -50,7 +50,7 @@ export function decorate(element, snapshot) {
       ['v1/records/' + id + '.json', t('报告 JSON', 'Report JSON')],
       ['#contribute', t('贡献新结果', 'Contribute a test')],
     ]) {
-      const a = make('a', label + ' ↗');
+      const a = make('a', label);
       a.href = site + path;
       a.target = '_blank';
       a.rel = 'noopener noreferrer nofollow';
